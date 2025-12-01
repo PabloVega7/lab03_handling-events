@@ -6,7 +6,7 @@ import "./App.css";
 export default function App() {
   return (
     <>
-      <Header title="Book Catalog Lab02 / Rendering Lists" />
+      <Header title="Book Catalog Lab03 / Handling Events" />
       <BookGrid />
       <Footer />
     </>

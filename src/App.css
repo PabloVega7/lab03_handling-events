@@ -41,6 +41,7 @@ body {
 
 /* ===== Card (no overlap) ===== */
 .card {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -177,6 +178,169 @@ h1 {
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
 }
 
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal__header h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.modal__close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--text);
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.modal__close:hover {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.modal__form {
+  padding: 24px;
+}
+
+.modal__field {
+  margin-bottom: 20px;
+}
+
+.modal__field label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.modal__field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+  transition: border-color 0.15s ease;
+}
+
+.modal__field input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.modal__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.modal__actions button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid var(--border);
+}
+
+.modal__actions button[type="button"] {
+  background: #fff;
+  color: var(--text);
+}
+
+.modal__actions button[type="button"]:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.modal__actions button[type="submit"] {
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
+}
+
+.modal__actions button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(167, 139, 250, 0.4);
+}
+
+/* Card selection state */
+.card.selected {
+  border: 3px solid var(--accent);
+  background: rgba(167, 139, 250, 0.1);
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.2), var(--shadow);
+}
+
+/* Remove button */
+.card__remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(239, 68, 68, 0.9);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 10;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card__remove:hover {
+  background: rgba(220, 38, 38, 1);
+  transform: scale(1.1);
+}
+
 /* responsive */
 @media (max-width: 520px) {
   .content {
@@ -187,5 +351,8 @@ h1 {
   }
   .card__link {
     font-size: 0.95rem;
+  }
+  .modal {
+    max-width: 100%;
   }
 }
